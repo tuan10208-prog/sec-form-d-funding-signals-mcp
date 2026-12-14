@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-d-funding-signals-mcp",
+  "title": "SEC EDGAR Form D Startup Funding Leads & Signals MCP",
+  "description": "Pure-HTTP SEC EDGAR Form D startup funding leads & MCP (256MB RAM). Filters 3C funds/SPVs, parses Indefinite & YC SAFE rounds, computes D/A raise deltas, redacts founder residential PII, and feeds B2B enrichment & hiring pipelines.",
+  "seoTitle": "SEC Form D Startup Funding Leads Scraper & EDGAR MCP",
+  "seoDescription": "Pure-HTTP SEC EDGAR Form D scraper & MCP: startup funding leads, YC SAFE rounds, D/A deltas, 3C SPV filtering & founder PII redaction.",
+  "categories": [
+    "LEAD_GENERATION",
+    "BUSINESS",
+    "MCP_SERVERS"
+  ],
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 256
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,29 @@
+{
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Platform-managed synthetic startup fee charged once per batch Actor run (never manually charged in code).",
+    "eventPriceUsd": 0.00005,
+    "isPrimaryEvent": false,
+    "isOneTimeEvent": true
+  },
+  "filing_extracted": {
+    "eventTitle": "Filing extracted",
+    "eventDescription": "Per matched SEC EDGAR Form D or D/A filing extracted and delivered. Filtered 3C funds/SPVs and zero-match runs incur $0.00.",
+    "eventTieredPricingUsd": {
+      "FREE": {
+        "tieredEventPriceUsd": 0.0025
+      },
+      "BRONZE": {
+        "tieredEventPriceUsd": 0.002
+      },
+      "SILVER": {
+        "tieredEventPriceUsd": 0.0018
+      },
+      "GOLD": {
+        "tieredEventPriceUsd": 0.0015
+      }
+    },
+    "isPrimaryEvent": true,
+    "isOneTimeEvent": false
+  }
+}

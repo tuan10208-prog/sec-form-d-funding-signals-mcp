@@ -1,0 +1,17 @@
+{
+  "tenancy": "MULTI_TENANT",
+  "memoryMbytes": 256,
+  "idleTimeoutSecs": 30,
+  "desiredRequestsPerActorRun": 2,
+  "maxRequestsPerActorRun": 4,
+  "disableStandbyFieldsOverride": true,
+  "shouldPassActorInput": false,
+  "smoke_call": {
+    "tool": "extract_sec_form_d_filings",
+    "arguments": {
+      "daysBack": 14,
+      "maxFilings": 5,
+      "operatingCompaniesOnly": true
+    }
+  }
+}

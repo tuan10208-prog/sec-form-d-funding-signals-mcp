@@ -1,0 +1,90 @@
+{
+  "title": "SEC EDGAR Form D Startup Funding Leads & Signals MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "daysBack": {
+      "title": "Days Back",
+      "type": "integer",
+      "description": "Lookback window in calendar days (UTC) from today for SEC EDGAR Form D / D/A filings. Default 14 prevents 0-item results over US weekends and federal holidays.",
+      "default": 14,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "maxFilings": {
+      "title": "Max Filings",
+      "type": "integer",
+      "description": "Maximum number of matched Form D / D/A filings to return (1..500 in batch runs; capped at 1..25 in Standby MCP calls).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "operatingCompaniesOnly": {
+      "title": "Operating Companies Only (Filter 3C Funds & SPVs)",
+      "type": "boolean",
+      "description": "When true (default), excludes 3C* pooled funds, SPV/Series/Feeder vehicles, and Real Estate entities (Pooled Investment Fund, Residential, Commercial, Other Real Estate) to surface clean B2B startup leads.",
+      "default": true
+    },
+    "states": {
+      "title": "Issuer States Filter",
+      "type": "array",
+      "description": "Optional US state / SEC location codes pushed down to EFTS locationCodes (e.g. ['CA', 'NY', 'TX']).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cik": {
+      "title": "CIK Filter",
+      "type": "string",
+      "description": "Optional SEC Central Index Key (10-digit or unpadded integer) pushed down to EFTS ciks filter.",
+      "editor": "textfield"
+    },
+    "query": {
+      "title": "Keyword / Entity Query",
+      "type": "string",
+      "description": "Optional full-text or company-name query pushed down to EFTS q parameter (e.g. 'AI' or '\"Robotics\"').",
+      "editor": "textfield"
+    },
+    "securityTypes": {
+      "title": "Security Types Filter",
+      "type": "array",
+      "description": "Optional filter keeping filings offering any of: equity, debt, option_warrant, safe (YC SAFE / isSecurityToBeAcquiredType / descriptionOfOtherType SAFE match).",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "enum": [
+          "equity",
+          "debt",
+          "option_warrant",
+          "safe"
+        ]
+      }
+    },
+    "minOfferingUsd": {
+      "title": "Minimum Offering Amount (USD)",
+      "type": "number",
+      "description": "Optional minimum totalOfferingAmount (or totalAmountSold for Indefinite rounds) in USD.",
+      "minimum": 0
+    },
+    "onlyNewFilings": {
+      "title": "Only New Filings (Batch Single-Tenant Named KVS)",
+      "type": "boolean",
+      "description": "When true in Single-Tenant batch mode, skips accession numbers already recorded in the Named Key-Value Store so scheduled runs emit only unseen filings. Ignored on Multi-Tenant Standby /mcp.",
+      "default": false
+    },
+    "kvStoreName": {
+      "title": "Named KV Store for Deduplication",
+      "type": "string",
+      "description": "Apify Named Key-Value Store used by batch onlyNewFilings mode (never accessed in Multi-Tenant Standby /mcp).",
+      "editor": "textfield",
+      "default": "sec-form-d-seen-filings"
+    },
+    "userAgent": {
+      "title": "SEC-Compliant User-Agent",
+      "type": "string",
+      "description": "Optional custom SEC User-Agent in 'AppName/Version (contact@domain.com)' format. Addresses containing '@users.noreply.github.com' are rejected to prevent SEC WAF HTTP 403.",
+      "editor": "textfield"
+    }
+  }
+}

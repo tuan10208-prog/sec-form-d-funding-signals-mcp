@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-form-d-funding-signals-mcp"
+version = "1.0.0"
+description = "Pure-HTTP SEC EDGAR Form D & D/A startup funding leads, YC SAFE round detection, raise deltas, and founder PII-safe MCP server (stdio + Apify Standby)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AURELIA Labs"}]
+keywords = ["mcp", "mcp-server", "sec-edgar", "form-d", "startup-funding", "venture-capital", "b2b-leads", "apify"]
+dependencies = [
+    "certifi>=2024.0.0",
+]
+
+[project.urls]
+Homepage = "https://apify.com/aurelia-labs/sec-form-d-funding-signals-mcp"
+Repository = "https://github.com/tuan10208-prog/sec-form-d-funding-signals-mcp"
+
+[project.scripts]
+sec-form-d-funding-signals-mcp = "src.mcp_server:main"
+sec-form-d-funding-signals = "src.main:run_local_cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

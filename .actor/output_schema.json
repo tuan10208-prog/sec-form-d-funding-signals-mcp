@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Form D Startup Funding Leads & Signals MCP Output",
+  "description": "Normalized SEC EDGAR Form D and D/A startup funding leads with Indefinite/SAFE handling, amendment raise deltas, founder residential PII redaction, and B2B pipeline links.",
+  "properties": {
+    "filings": {
+      "type": "string",
+      "title": "SEC Form D Funding Leads Dataset",
+      "description": "Default dataset containing extracted startup Form D / D/A filings, raise amounts, round signals, executive contacts (residential PII redacted), and B2B enrichment hooks.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runDiagnosticsJson": {
+      "type": "string",
+      "title": "Run Diagnostics JSON",
+      "description": "Batch execution metrics, EFTS search counts, SPV/3C filter counters, charge summary, and timing diagnostics.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_DIAGNOSTICS.json"
+    },
+    "fundingReport": {
+      "type": "string",
+      "title": "Funding Signals Summary Report (Markdown)",
+      "description": "Markdown summary table of extracted startup Form D filings, raise amounts, SAFE rounds, and D/A amendment deltas.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FUNDING_REPORT.md"
+    }
+  }
+}

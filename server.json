@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tuan10208-prog/sec-form-d-funding-signals-mcp",
+  "title": "SEC EDGAR Form D Startup Funding Leads & Signals MCP",
+  "description": "Pure-HTTP SEC EDGAR Form D startup funding leads, YC SAFE rounds, raise deltas & PII-safe MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/aurelia-labs/sec-form-d-funding-signals-mcp",
+  "repository": {
+    "url": "https://github.com/tuan10208-prog/sec-form-d-funding-signals-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/tuan10208-prog/sec-form-d-funding-signals-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/tuan10208-prog/sec-form-d-funding-signals-mcp/releases/download/v1.0.0/sec-form-d-funding-signals-mcp.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "26530ca4902aa266d86569f61d1e8cc619121064df02d69dc721c9a52695fb1f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=aurelia-labs/sec-form-d-funding-signals-mcp"
+    }
+  ]
+}

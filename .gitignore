@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+storage/
+apify_storage/
+snapshots/
+evidence/
+.env
+COMMERCIAL_VIABILITY_AUDIT.json
+WAR_ROOM_SPEC.md
+WAR_ROOM_SPEC*.md
+CURRENT_AUTONOMOUS_TASK_SPEC.md
+dist/
+*.mcpb
+build/
+*.egg-info/
