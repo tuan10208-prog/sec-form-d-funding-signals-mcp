@@ -50,7 +50,7 @@
       "title": "Security Types Filter",
       "type": "array",
       "description": "Optional filter keeping filings offering any of: equity, debt, option_warrant, safe (YC SAFE / isSecurityToBeAcquiredType / descriptionOfOtherType SAFE match).",
-      "editor": "stringList",
+      "editor": "select",
       "items": {
         "type": "string",
         "enum": [

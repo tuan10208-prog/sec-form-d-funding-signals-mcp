@@ -624,6 +624,16 @@ class EdgarBillingMcpAndManifestsTests(unittest.TestCase):
         self.assertEqual(diag["totals"]["filings_delivered"], 0)
         self.assertEqual(actor.charges, [])
 
+    def test_apify_input_schema_array_editors_conform_to_apify_platform_rules(self) -> None:
+        schema_path = Path(__file__).resolve().parent.parent / ".actor" / "input_schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        props = schema.get("properties") or {}
+        self.assertEqual(props["securityTypes"]["editor"], "select")
+        for prop_name, prop_cfg in props.items():
+            if prop_cfg.get("type") == "array" and prop_cfg.get("editor") == "stringList":
+                items = prop_cfg.get("items") or {}
+                self.assertNotIn("enum", items, f"{prop_name}: Apify forbids items.enum when editor='stringList'")
+
 
 if __name__ == "__main__":
     unittest.main()
